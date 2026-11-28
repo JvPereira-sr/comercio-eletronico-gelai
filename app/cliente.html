@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do cliente | Gelaí (conta de teste)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E5E6F">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+  <div class="app">
+    <aside class="app__menu" aria-label="Menu da área do cliente">
+      <a class="logo" href="../index.html" aria-label="Gelaí, voltar ao site">
+        <span class="logo__icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
+        Gel<span class="logo__acento">aí</span>
+      </a>
+      <nav aria-label="Seções">
+        <a href="#visao" data-secao="visao">Visão geral</a>
+        <a href="#equipamentos" data-secao="equipamentos">Meus equipamentos</a>
+        <a href="#buscar" data-secao="buscar">Encontrar técnico</a>
+        <a href="#pedidos" data-secao="pedidos">Meus pedidos</a>
+      </nav>
+      <div class="app__usuario">
+        <div id="usuario-nome">Carregando…</div>
+        <span class="selo" style="margin-top:.4rem;background:rgba(255,255,255,.12);color:#cfe3e8">Conta de teste</span>
+        <button class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
+      </div>
+    </aside>
+
+    <main class="app__principal" id="principal">
+      <!-- VISÃO GERAL -->
+      <section data-secao-conteudo="visao" aria-labelledby="t-visao">
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Cliente</span>
+            <h1 id="t-visao">Olá, <span id="primeiro-nome">cliente</span></h1>
+          </div>
+          <button class="btn btn--primario" data-abrir="agendar">Agendar limpeza</button>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi"><div class="kpi__valor" id="kpi-ativos">0</div><div class="kpi__rotulo">Pedidos em andamento</div></div>
+          <div class="kpi"><div class="kpi__valor" id="kpi-concluidos">0</div><div class="kpi__rotulo">Serviços concluídos</div></div>
+          <div class="kpi"><div class="kpi__valor" id="kpi-equip">0</div><div class="kpi__rotulo">Equipamentos cadastrados</div></div>
+        </div>
+
+        <div class="grid grid--2" style="align-items:start">
+          <article class="card">
+            <h2 style="font-size:1.3rem">Próximo serviço</h2>
+            <div id="proximo-servico" class="muted">Nenhum agendamento ativo.</div>
+          </article>
+          <article class="card">
+            <h2 style="font-size:1.3rem">Checklist de manutenção</h2>
+            <p class="muted" style="font-size:.95rem">Verifique antes do verão, como você recebeu na página de marketing.</p>
+            <ul class="check">
+              <li>Filtros com poeira visível: limpar a cada 30 dias em uso intenso</li>
+              <li>Cheiro de mofo ao ligar: pedir higienização</li>
+              <li>Água pingando da unidade interna: verificar o dreno</li>
+              <li>Ruído diferente: pedir diagnóstico antes da falha</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- EQUIPAMENTOS -->
+      <section data-secao-conteudo="equipamentos" aria-labelledby="t-equip" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Equipamentos</span>
+            <h1 id="t-equip">Meus equipamentos</h1>
+          </div>
+        </div>
+        <div class="grid grid--2" style="align-items:start">
+          <form class="card form" id="form-equip" novalidate>
+            <h2 style="font-size:1.25rem">Cadastrar aparelho</h2>
+            <div class="campo">
+              <label for="equip-nome">Cômodo</label>
+              <input id="equip-nome" required placeholder="Ex.: Sala de estar">
+              <div class="campo__erro" id="erro-equip-nome" role="alert"></div>
+            </div>
+            <div class="linha">
+              <div class="campo">
+                <label for="equip-btu">Capacidade (BTU)</label>
+                <select id="equip-btu">
+                  <option value="9000">9.000</option>
+                  <option value="12000">12.000</option>
+                  <option value="18000">18.000</option>
+                  <option value="24000">24.000</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="equip-modelo">Tipo</label>
+                <select id="equip-modelo">
+                  <option>Split inverter</option>
+                  <option>Split convencional</option>
+                  <option>Janela</option>
+                  <option>Cassete ou teto</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn--primario" type="submit" data-evento="cadastrar_equipamento">Salvar aparelho</button>
+          </form>
+          <div class="lista-cards" id="lista-equip"></div>
+        </div>
+      </section>
+
+      <!-- BUSCAR TÉCNICOS -->
+      <section data-secao-conteudo="buscar" aria-labelledby="t-buscar" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Busca</span>
+            <h1 id="t-buscar">Encontrar técnico</h1>
+          </div>
+        </div>
+        <form class="card form" id="form-filtros" style="margin-bottom:1.25rem" aria-label="Filtros da busca">
+          <div class="linha">
+            <div class="campo">
+              <label for="f-servico">Serviço</label>
+              <select id="f-servico"></select>
+            </div>
+            <div class="campo">
+              <label for="f-quando">Quando precisa</label>
+              <select id="f-quando">
+                <option value="qualquer">Qualquer horário</option>
+                <option value="cedo">Atende cedo (antes das 9h)</option>
+                <option value="sabado">Atende aos sábados</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex;gap:.6rem;align-items:center;font-weight:600">
+            <input type="checkbox" id="f-verificado" checked style="width:auto;min-height:auto"> Mostrar só técnicos com documentos conferidos
+          </label>
+        </form>
+        <p class="muted" id="resultado-busca" role="status" aria-live="polite"></p>
+        <div class="lista-cards" id="lista-tecnicos"></div>
+      </section>
+
+      <!-- PEDIDOS -->
+      <section data-secao-conteudo="pedidos" aria-labelledby="t-pedidos" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Pedidos</span>
+            <h1 id="t-pedidos">Meus pedidos</h1>
+          </div>
+        </div>
+        <div class="tabela-app">
+          <div class="tabela-wrap" style="border:0;border-radius:0">
+            <table>
+              <caption class="sr-only">Pedidos do cliente, com status e ações</caption>
+              <thead><tr><th scope="col">Pedido</th><th scope="col">Serviço</th><th scope="col">Técnico</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Status</th><th scope="col">Ação</th></tr></thead>
+              <tbody id="tabela-pedidos"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted mt-2" style="font-size:.95rem">O valor fica retido na plataforma. O repasse ao técnico acontece em até 24 h após a sua confirmação.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: AGENDAR -->
+  <div class="modal-fundo" id="modal-agendar" role="dialog" aria-modal="true" aria-labelledby="t-modal-agendar">
+    <div class="modal">
+      <h2 id="t-modal-agendar" style="font-size:1.4rem">Agendar limpeza</h2>
+      <form class="form" id="form-agendar" novalidate>
+        <div class="campo">
+          <label for="ag-equip">Equipamento</label>
+          <select id="ag-equip" required></select>
+        </div>
+        <div class="campo">
+          <label for="ag-servico">Serviço</label>
+          <select id="ag-servico"></select>
+        </div>
+        <div class="campo">
+          <label for="ag-tecnico">Técnico</label>
+          <select id="ag-tecnico"></select>
+        </div>
+        <div class="campo">
+          <label for="ag-data">Dia</label>
+          <input type="date" id="ag-data" required>
+          <div class="campo__erro" id="erro-ag-data" role="alert"></div>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Horário</legend>
+          <div class="horarios" id="ag-horarios"></div>
+          <div class="campo__erro" id="erro-ag-horario" role="alert"></div>
+        </fieldset>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Pagamento</legend>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="pagamento" value="Pix" checked style="width:auto;min-height:auto;margin-right:.4rem"> Pix</label>
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="pagamento" value="Cartão (3x)" style="width:auto;min-height:auto;margin-right:.4rem"> Cartão em 3x</label>
+          </div>
+        </fieldset>
+        <div class="aviso aviso--info" id="resumo-agendamento"></div>
+        <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn--contorno" type="button" data-fechar-modal="modal-agendar">Cancelar</button>
+          <button class="btn btn--primario" type="submit" data-evento="confirmar_agendamento">Pagar e agendar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AVALIAR -->
+  <div class="modal-fundo" id="modal-avaliar" role="dialog" aria-modal="true" aria-labelledby="t-modal-avaliar">
+    <div class="modal">
+      <h2 id="t-modal-avaliar" style="font-size:1.4rem">Confirmar serviço e avaliar</h2>
+      <p class="muted" id="avaliar-pedido"></p>
+      <form class="form" id="form-avaliar" novalidate>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:600;margin-bottom:.4rem">Nota</legend>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap" id="notas">
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="5" checked style="width:auto;min-height:auto;margin-right:.3rem">5</label>
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="4" style="width:auto;min-height:auto;margin-right:.3rem">4</label>
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="3" style="width:auto;min-height:auto;margin-right:.3rem">3</label>
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="2" style="width:auto;min-height:auto;margin-right:.3rem">2</label>
+            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="1" style="width:auto;min-height:auto;margin-right:.3rem">1</label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="av-texto">Comentário</label>
+          <textarea id="av-texto" maxlength="400" placeholder="Como foi o atendimento e o resultado?"></textarea>
+        </div>
+        <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn--contorno" type="button" data-fechar-modal="modal-avaliar">Cancelar</button>
+          <button class="btn btn--primario" type="submit" data-evento="confirmar_servico">Confirmar e enviar avaliação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/app-shell.js"></script>
+  <script src="../assets/js/app-cliente.js"></script>
+</body>
+</html>

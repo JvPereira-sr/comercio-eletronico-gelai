@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Áreas de teste não devem aparecer em buscadores.
+# A página de campanha usa noindex no próprio HTML, por isso não entra aqui.
+Disallow: /app/
+Disallow: /login.html
+
+Sitemap: https://jvpereira-sr.github.io/comercio-eletronico-gelai/sitemap.xml

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do técnico | Gelaí (conta de teste)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0E5E6F">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="pular" href="#principal">Pular para o conteúdo</a>
+  <div class="app">
+    <aside class="app__menu" aria-label="Menu da área do técnico">
+      <a class="logo" href="../index.html" aria-label="Gelaí, voltar ao site">
+        <span class="logo__icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>
+        Gel<span class="logo__acento">aí</span>
+      </a>
+      <nav aria-label="Seções">
+        <a href="#visao" data-secao="visao">Visão geral</a>
+        <a href="#agenda" data-secao="agenda">Agenda e fotos</a>
+        <a href="#financeiro" data-secao="financeiro">Repasses</a>
+        <a href="#perfil" data-secao="perfil">Meu perfil</a>
+      </nav>
+      <div class="app__usuario">
+        <div id="usuario-nome">Carregando…</div>
+        <span class="selo" style="margin-top:.4rem;background:rgba(255,255,255,.12);color:#cfe3e8">Conta de teste</span>
+        <button class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
+      </div>
+    </aside>
+
+    <main class="app__principal" id="principal">
+      <!-- VISÃO GERAL -->
+      <section data-secao-conteudo="visao" aria-labelledby="t-visao">
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Técnico parceiro</span>
+            <h1 id="t-visao">Olá, <span id="primeiro-nome">técnico</span></h1>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi__valor" id="kpi-agenda">0</div><div class="kpi__rotulo">Serviços na agenda</div></div>
+          <div class="kpi"><div class="kpi__valor" id="kpi-receber">R$ 0</div><div class="kpi__rotulo">A receber (já com taxa descontada)</div></div>
+          <div class="kpi"><div class="kpi__valor" id="kpi-nota">—</div><div class="kpi__rotulo">Nota média</div></div>
+        </div>
+        <article class="card">
+          <h2 style="font-size:1.3rem">Próximo atendimento</h2>
+          <div id="proximo-tec" class="muted">Nenhum serviço agendado.</div>
+        </article>
+        <article class="card mt-2" style="border-left:4px solid var(--ambar)">
+          <h2 style="font-size:1.2rem">Como você é pago</h2>
+          <p class="muted mb-0">O cliente paga pela plataforma e o valor fica retido. Depois da confirmação do cliente, o repasse acontece em até 24 horas, já com a taxa descontada. Você não precisa cobrar ninguém.</p>
+        </article>
+      </section>
+
+      <!-- AGENDA E FOTOS -->
+      <section data-secao-conteudo="agenda" aria-labelledby="t-agenda" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Agenda</span>
+            <h1 id="t-agenda">Agenda e fotos</h1>
+          </div>
+        </div>
+        <div class="tabela-app">
+          <div class="tabela-wrap" style="border:0;border-radius:0">
+            <table>
+              <caption class="sr-only">Serviços agendados com status e ações do técnico</caption>
+              <thead><tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Cliente e aparelho</th><th scope="col">Serviço</th><th scope="col">Status</th><th scope="col">Ação</th></tr></thead>
+              <tbody id="tabela-agenda"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted mt-2" style="font-size:.95rem">Envie fotos de antes e depois para o cliente conferir o serviço. Sem as fotos, o pedido não pode ser concluído.</p>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section data-secao-conteudo="financeiro" aria-labelledby="t-fin" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Repasses</span>
+            <h1 id="t-fin">Repasses</h1>
+          </div>
+        </div>
+        <div class="tabela-app">
+          <div class="tabela-wrap" style="border:0;border-radius:0">
+            <table>
+              <caption class="sr-only">Repasses do técnico, com valor bruto, taxa e líquido</caption>
+              <thead><tr><th scope="col">Pedido</th><th scope="col">Valor do serviço</th><th scope="col">Taxa da plataforma</th><th scope="col">Você recebe</th><th scope="col">Situação</th></tr></thead>
+              <tbody id="tabela-fin"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERFIL -->
+      <section data-secao-conteudo="perfil" aria-labelledby="t-perfil" hidden>
+        <div class="app__topo">
+          <div>
+            <span class="kicker">Perfil</span>
+            <h1 id="t-perfil">Meu perfil</h1>
+          </div>
+        </div>
+        <div class="grid grid--2" style="align-items:start">
+          <article class="card" id="perfil-dados"></article>
+          <article class="card">
+            <h2 style="font-size:1.2rem">Documentos</h2>
+            <p class="muted" id="perfil-doc"></p>
+            <p class="muted" style="font-size:.95rem">A equipe confere os documentos antes de liberar o perfil na busca. Para atualizar um documento, fale com a equipe pelo e-mail de contato.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: FOTOS -->
+  <div class="modal-fundo" id="modal-fotos" role="dialog" aria-modal="true" aria-labelledby="t-modal-fotos">
+    <div class="modal" style="width:min(560px,100%)">
+      <h2 id="t-modal-fotos" style="font-size:1.4rem">Enviar fotos do serviço</h2>
+      <p class="muted" id="fotos-pedido"></p>
+      <form class="form" id="form-fotos" novalidate>
+        <div class="linha">
+          <div class="campo">
+            <label for="foto-antes">Antes</label>
+            <input type="file" id="foto-antes" accept="image/*" multiple>
+          </div>
+          <div class="campo">
+            <label for="foto-depois">Depois</label>
+            <input type="file" id="foto-depois" accept="image/*" multiple>
+          </div>
+        </div>
+        <div class="campo__erro" id="erro-fotos" role="alert"></div>
+        <div id="previa-fotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem"></div>
+        <p class="campo__ajuda">As fotos ficam só nesta sessão do protótipo. Nenhuma imagem é enviada a um servidor.</p>
+        <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">
+          <button class="btn btn--contorno" type="button" data-fechar-modal="modal-fotos">Cancelar</button>
+          <button class="btn btn--primario" type="submit" data-evento="enviar_fotos">Enviar e pedir confirmação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/app-shell.js"></script>
+  <script src="../assets/js/app-tecnico.js"></script>
+</body>
+</html>
