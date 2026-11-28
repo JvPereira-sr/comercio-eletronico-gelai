@@ -29,7 +29,7 @@
       <div class="app__usuario">
         <div id="usuario-nome">Carregando…</div>
         <span class="selo" style="margin-top:.4rem;background:rgba(255,255,255,.12);color:#cfe3e8">Conta de teste</span>
-        <button class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
+        <button type="button" class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
       </div>
     </aside>
 
@@ -41,7 +41,7 @@
             <span class="kicker">Cliente</span>
             <h1 id="t-visao">Olá, <span id="primeiro-nome">cliente</span></h1>
           </div>
-          <button class="btn btn--primario" data-abrir="agendar">Agendar limpeza</button>
+          <button type="button" class="btn btn--primario" data-abrir="agendar">Agendar limpeza</button>
         </div>
 
         <div class="kpis">
@@ -50,14 +50,14 @@
           <div class="kpi"><div class="kpi__valor" id="kpi-equip">0</div><div class="kpi__rotulo">Equipamentos cadastrados</div></div>
         </div>
 
-        <div class="grid grid--2" style="align-items:start">
+        <div class="grid grid--2">
           <article class="card">
             <h2 style="font-size:1.3rem">Próximo serviço</h2>
             <div id="proximo-servico" class="muted">Nenhum agendamento ativo.</div>
           </article>
           <article class="card">
             <h2 style="font-size:1.3rem">Checklist de manutenção</h2>
-            <p class="muted" style="font-size:.95rem">Verifique antes do verão, como você recebeu na página de marketing.</p>
+            <p class="muted u-fs-s">Verifique antes do verão, como você recebeu na página de marketing.</p>
             <ul class="check">
               <li>Filtros com poeira visível: limpar a cada 30 dias em uso intenso</li>
               <li>Cheiro de mofo ao ligar: pedir higienização</li>
@@ -76,12 +76,12 @@
             <h1 id="t-equip">Meus equipamentos</h1>
           </div>
         </div>
-        <div class="grid grid--2" style="align-items:start">
+        <div class="grid grid--2 u-start">
           <form class="card form" id="form-equip" novalidate>
             <h2 style="font-size:1.25rem">Cadastrar aparelho</h2>
             <div class="campo">
               <label for="equip-nome">Cômodo</label>
-              <input id="equip-nome" required placeholder="Ex.: Sala de estar">
+              <input type="text" id="equip-nome" required placeholder="Ex.: Sala de estar">
               <div class="campo__erro" id="erro-equip-nome" role="alert"></div>
             </div>
             <div class="linha">
@@ -118,7 +118,7 @@
             <h1 id="t-buscar">Encontrar técnico</h1>
           </div>
         </div>
-        <form class="card form" id="form-filtros" style="margin-bottom:1.25rem" aria-label="Filtros da busca">
+        <div class="card form" id="form-filtros" style="margin-bottom:1.25rem">
           <div class="linha">
             <div class="campo">
               <label for="f-servico">Serviço</label>
@@ -136,7 +136,7 @@
           <label style="display:flex;gap:.6rem;align-items:center;font-weight:600">
             <input type="checkbox" id="f-verificado" checked style="width:auto;min-height:auto"> Mostrar só técnicos com documentos conferidos
           </label>
-        </form>
+        </div>
         <p class="muted" id="resultado-busca" role="status" aria-live="polite"></p>
         <div class="lista-cards" id="lista-tecnicos"></div>
       </section>
@@ -150,7 +150,7 @@
           </div>
         </div>
         <div class="tabela-app">
-          <div class="tabela-wrap" style="border:0;border-radius:0">
+          <div class="tabela-wrap u-noradius">
             <table>
               <caption class="sr-only">Pedidos do cliente, com status e ações</caption>
               <thead><tr><th scope="col">Pedido</th><th scope="col">Serviço</th><th scope="col">Técnico</th><th scope="col">Data</th><th scope="col">Valor</th><th scope="col">Status</th><th scope="col">Ação</th></tr></thead>
@@ -158,7 +158,7 @@
             </table>
           </div>
         </div>
-        <p class="muted mt-2" style="font-size:.95rem">O valor fica retido na plataforma. O repasse ao técnico acontece em até 24 h após a sua confirmação.</p>
+        <p class="muted mt-2 u-fs-s">O valor fica retido na plataforma. O repasse ao técnico acontece em até 24 h após a sua confirmação.</p>
       </section>
     </main>
   </div>
@@ -193,8 +193,8 @@
         <fieldset style="border:0;padding:0;margin:0">
           <legend style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Pagamento</legend>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="pagamento" value="Pix" checked style="width:auto;min-height:auto;margin-right:.4rem"> Pix</label>
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="pagamento" value="Cartão (3x)" style="width:auto;min-height:auto;margin-right:.4rem"> Cartão em 3x</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="pagamento" value="Pix" checked style="width:auto;min-height:auto;margin-right:.4rem"> Pix</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="pagamento" value="Cartão (3x)" style="width:auto;min-height:auto;margin-right:.4rem"> Cartão em 3x</label>
           </div>
         </fieldset>
         <div class="aviso aviso--info" id="resumo-agendamento"></div>
@@ -215,11 +215,11 @@
         <fieldset style="border:0;padding:0;margin:0">
           <legend style="font-weight:600;margin-bottom:.4rem">Nota</legend>
           <div style="display:flex;gap:.4rem;flex-wrap:wrap" id="notas">
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="5" checked style="width:auto;min-height:auto;margin-right:.3rem">5</label>
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="4" style="width:auto;min-height:auto;margin-right:.3rem">4</label>
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="3" style="width:auto;min-height:auto;margin-right:.3rem">3</label>
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="2" style="width:auto;min-height:auto;margin-right:.3rem">2</label>
-            <label class="btn btn--contorno btn--pequeno" style="cursor:pointer"><input type="radio" name="nota" value="1" style="width:auto;min-height:auto;margin-right:.3rem">1</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="nota" value="5" checked style="width:auto;min-height:auto;margin-right:.3rem">5</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="nota" value="4" style="width:auto;min-height:auto;margin-right:.3rem">4</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="nota" value="3" style="width:auto;min-height:auto;margin-right:.3rem">3</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="nota" value="2" style="width:auto;min-height:auto;margin-right:.3rem">2</label>
+            <label class="btn btn--contorno btn--pequeno u-pointer"><input type="radio" name="nota" value="1" style="width:auto;min-height:auto;margin-right:.3rem">1</label>
           </div>
         </fieldset>
         <div class="campo">

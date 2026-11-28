@@ -2,7 +2,7 @@
 
 Trabalho final da disciplina **RAD2401 · Comércio Eletrônico** (FEARP/USP, 2026), Grupo 05.
 
-Site estático, sem build e sem backend. Cobre os tópicos da disciplina (e-commerce, modelos de negócio, plano de negócios, inbound marketing, ICP e personas, SEO, SEM, web analytics e tendências) e três áreas de teste.
+Site estático, sem build e sem backend. Cobre os tópicos da disciplina (e-commerce, modelos de negócio, plano de negócios, inbound marketing, ICP e personas, SEO, SEM, web analytics e tendências) em uma página dedicada, o **Sobre o trabalho**, e tem três áreas de teste.
 
 **Link público:** https://jvpereira-sr.github.io/comercio-eletronico-gelai/
 
@@ -30,14 +30,14 @@ O arquivo `.nojekyll` evita que o GitHub processe o site com Jekyll.
 ## Estrutura
 
 ```
-index.html              Página inicial (jornada, serviços, garantias, FAQ)
-modelo-negocio.html     E-commerce/e-business, modelos B2C/B2B, canvas, fases e calculadora de taxa
-personas.html           ICP, três personas com abas e jornada do cliente
-marketing.html          Inbound (captura de leads), SEO, SEM e web analytics
+index.html              Página inicial (jornada, serviços, para quem, confiança, FAQ)
+sobre-o-trabalho.html   Conteúdo do trabalho em uma única página, com capítulos:
+                        01 modelo de negócio (canvas e calculadora de taxa),
+                        02 personas e ICP, 03 marketing digital (inbound, SEO,
+                        SEM e web analytics), 04 tendências, 05 cobertura,
+                        equipe e acesso de teste
 campanha.html           Página de destino de campanha (SEM), com noindex e leitura de UTM
-tendencias.html         Tendências com fontes públicas
-sobre.html              Cobertura dos tópicos da disciplina, equipe e perfis de teste
-login.html              Login de teste com as três contas
+login.html              Acesso de teste com as três contas
 app/cliente.html        Área do cliente
 app/tecnico.html        Área do técnico
 app/admin.html          Área administrativa / dev

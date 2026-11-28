@@ -126,18 +126,25 @@
     fotosSelecionadas = { antes: [], depois: [] };
     G.$("#foto-antes").value = "";
     G.$("#foto-depois").value = "";
+    G.$("#txt-antes").textContent = textoEscolha(0);
+    G.$("#txt-depois").textContent = textoEscolha(0);
     G.$("#erro-fotos").textContent = "";
     G.$("#fotos-pedido").textContent = "Pedido " + p.id + " · " + clienteNome(p.clienteId) + " · " + p.equipamento;
     limparPreviews();
     G.abrirModal("modal-fotos");
   }
 
+  function textoEscolha(quantidade) {
+    return quantidade ? quantidade + (quantidade === 1 ? " foto escolhida" : " fotos escolhidas") : "Clique para escolher as fotos";
+  }
   G.$("#foto-antes").addEventListener("change", function (e) {
     fotosSelecionadas.antes = Array.prototype.slice.call(e.target.files || []).filter(function (f) { return f.type.indexOf("image/") === 0; });
+    G.$("#txt-antes").textContent = textoEscolha(fotosSelecionadas.antes.length);
     mostrarPreviews();
   });
   G.$("#foto-depois").addEventListener("change", function (e) {
     fotosSelecionadas.depois = Array.prototype.slice.call(e.target.files || []).filter(function (f) { return f.type.indexOf("image/") === 0; });
+    G.$("#txt-depois").textContent = textoEscolha(fotosSelecionadas.depois.length);
     mostrarPreviews();
   });
 

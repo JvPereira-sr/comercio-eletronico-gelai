@@ -13,10 +13,11 @@
   var ATIVOS = ["agendado", "em-execucao", "aguardando-validacao", "pago-retido", "aguardando-pagamento"];
   var BTU = { "9000": "9.000", "12000": "12.000", "18000": "18.000", "24000": "24.000" };
 
-  function hojeISO() {
-    var d = new Date();
+  function dataISO(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
+  function hojeISO() { return dataISO(new Date()); }
+  function amanhaISO() { var d = new Date(); d.setDate(d.getDate() + 1); return dataISO(d); }
   function servicoPorId(id) { return G.servicos.find(function (s) { return s.id === id; }); }
   function tecnicoPorId(id) { return G.tecnicosAtuais().find(function (t) { return t.id === id; }); }
   function statusHTML(st) {
@@ -186,7 +187,7 @@
     if (preset && preset.tecnicoId) selTec.value = preset.tecnicoId;
 
     G.$("#ag-data").min = hojeISO();
-    if (!G.$("#ag-data").value) G.$("#ag-data").value = hojeISO();
+    if (!G.$("#ag-data").value || G.$("#ag-data").value < hojeISO()) G.$("#ag-data").value = amanhaISO();
     renderHorarios();
   }
 
@@ -199,6 +200,9 @@
     var horarioAnterior = escolhido ? escolhido.getAttribute("data-horario") : null;
     var pedidos = G.pedidos().filter(function (p) { return p.tecnicoId === tecId && p.data === data && ATIVOS.indexOf(p.status) !== -1; });
     var diaSemana = data ? new Date(data + "T12:00:00").getDay() : 1;
+    var agora = new Date();
+    var ehHoje = data === hojeISO();
+    var dataPassada = data && data < hojeISO();
 
     var html = "";
     for (var h = 8; h <= 17; h++) {
@@ -207,14 +211,17 @@
       var naoAtendeCedo = tec && !tec.cedo && h < 9;
       var naoAtendeSabado = diaSemana === 6 && tec && !tec.sabado;
       var domingo = diaSemana === 0;
-      var indisponivel = ocupado || naoAtendeCedo || naoAtendeSabado || domingo;
+      var jaPassou = ehHoje && h <= agora.getHours();
+      var indisponivel = ocupado || naoAtendeCedo || naoAtendeSabado || domingo || jaPassou || dataPassada;
       var pressed = hora === horarioAnterior && !indisponivel ? "true" : "false";
       html += '<button type="button" class="horario" data-horario="' + hora + '" aria-pressed="' + pressed + '"' +
         (indisponivel ? ' disabled aria-label="' + hora + ', indisponível"' : ' aria-label="' + hora + ', disponível"') + '>' + hora + '</button>';
     }
     box.innerHTML = html;
     G.$("#erro-ag-horario").textContent = "";
-    G.$("#erro-ag-data").textContent = (data && diaSemana === 0) ? "Não há atendimento aos domingos." : "";
+    G.$("#erro-ag-data").textContent = dataPassada ? "Escolha uma data a partir de hoje."
+      : (data && diaSemana === 0) ? "Não há atendimento aos domingos." : "";
+    if (ehHoje) G.$("#erro-ag-data").textContent = "";
     atualizarResumo();
   }
 
@@ -266,7 +273,7 @@
 
     if (!equip) { G.toast("Escolha um aparelho."); ok = false; }
     if (!tec || !sv) { G.toast("Escolha serviço e técnico."); ok = false; }
-    if (!data || new Date(data + "T12:00:00").getDay() === 0) { G.$("#erro-ag-data").textContent = "Escolha um dia útil ou sábado."; ok = false; }
+    if (!data || data < hojeISO() || new Date(data + "T12:00:00").getDay() === 0) { G.$("#erro-ag-data").textContent = "Escolha um dia a partir de hoje, de segunda a sábado."; ok = false; }
     if (!horario) { G.$("#erro-ag-horario").textContent = "Escolha um horário disponível."; ok = false; }
     if (!ok) return;
 

@@ -195,26 +195,20 @@
     });
   }
 
-  /* ---------- Animações de entrada ---------- */
-  function iniciarRevelar() {
-    var itens = G.$$(".reveal");
-    if (!itens.length) return;
-    if (!("IntersectionObserver" in window)) {
-      itens.forEach(function (el) { el.classList.add("is-visible"); });
-      return;
-    }
-    var observador = new IntersectionObserver(function (entradas) {
+  /* ---------- Sub-navegação com destaque da seção visível ---------- */
+  function iniciarSubnav() {
+    var links = G.$$(".subnav a[href^='#']");
+    if (!links.length || !("IntersectionObserver" in window)) return;
+    var alvos = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+    var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-visible");
-          observador.unobserve(e.target);
-        }
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          a.classList.toggle("is-atual", a.getAttribute("href") === "#" + e.target.id);
+        });
       });
-    }, { threshold: 0.12 });
-    itens.forEach(function (el, i) {
-      el.style.transitionDelay = Math.min(i % 4, 3) * 60 + "ms";
-      observador.observe(el);
-    });
+    }, { rootMargin: "-140px 0px -60% 0px" });
+    alvos.forEach(function (el) { obs.observe(el); });
   }
 
   /* ---------- Modal ---------- */
@@ -257,7 +251,7 @@
     G.iniciarAnalytics();
     G.capturarUTM();
     iniciarMenu();
-    iniciarRevelar();
+    iniciarSubnav();
     iniciarModais();
     iniciarAno();
     iniciarRastreioCTA();

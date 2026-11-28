@@ -29,7 +29,7 @@
       <div class="app__usuario">
         <div id="usuario-nome">Carregando…</div>
         <span class="selo" style="margin-top:.4rem;background:rgba(255,255,255,.12);color:#cfe3e8">Conta de teste</span>
-        <button class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
+        <button type="button" class="btn btn--contorno btn--pequeno" id="btn-sair" style="margin-top:.8rem;border-color:#cfe3e8;color:#fff;background:transparent">Sair</button>
       </div>
     </aside>
 
@@ -66,7 +66,7 @@
           </div>
         </div>
         <div class="tabela-app">
-          <div class="tabela-wrap" style="border:0;border-radius:0">
+          <div class="tabela-wrap u-noradius">
             <table>
               <caption class="sr-only">Serviços agendados com status e ações do técnico</caption>
               <thead><tr><th scope="col">Pedido</th><th scope="col">Data</th><th scope="col">Cliente e aparelho</th><th scope="col">Serviço</th><th scope="col">Status</th><th scope="col">Ação</th></tr></thead>
@@ -74,7 +74,7 @@
             </table>
           </div>
         </div>
-        <p class="muted mt-2" style="font-size:.95rem">Envie fotos de antes e depois para o cliente conferir o serviço. Sem as fotos, o pedido não pode ser concluído.</p>
+        <p class="muted mt-2 u-fs-s">Envie fotos de antes e depois para o cliente conferir o serviço. Sem as fotos, o pedido não pode ser concluído.</p>
       </section>
 
       <!-- FINANCEIRO -->
@@ -86,7 +86,7 @@
           </div>
         </div>
         <div class="tabela-app">
-          <div class="tabela-wrap" style="border:0;border-radius:0">
+          <div class="tabela-wrap u-noradius">
             <table>
               <caption class="sr-only">Repasses do técnico, com valor bruto, taxa e líquido</caption>
               <thead><tr><th scope="col">Pedido</th><th scope="col">Valor do serviço</th><th scope="col">Taxa da plataforma</th><th scope="col">Você recebe</th><th scope="col">Situação</th></tr></thead>
@@ -104,12 +104,12 @@
             <h1 id="t-perfil">Meu perfil</h1>
           </div>
         </div>
-        <div class="grid grid--2" style="align-items:start">
+        <div class="grid grid--2 u-start">
           <article class="card" id="perfil-dados"></article>
           <article class="card">
             <h2 style="font-size:1.2rem">Documentos</h2>
             <p class="muted" id="perfil-doc"></p>
-            <p class="muted" style="font-size:.95rem">A equipe confere os documentos antes de liberar o perfil na busca. Para atualizar um documento, fale com a equipe pelo e-mail de contato.</p>
+            <p class="muted u-fs-s">A equipe confere os documentos antes de liberar o perfil na busca. Para atualizar um documento, fale com a equipe pelo e-mail de contato.</p>
           </article>
         </div>
       </section>
@@ -123,14 +123,18 @@
       <p class="muted" id="fotos-pedido"></p>
       <form class="form" id="form-fotos" novalidate>
         <div class="linha">
-          <div class="campo">
-            <label for="foto-antes">Antes</label>
+          <label class="upload">
+            <strong>Fotos de antes</strong>
+            <span id="txt-antes">Clique para escolher as fotos</span>
+            <small>JPG ou PNG, até 5 MB cada</small>
             <input type="file" id="foto-antes" accept="image/*" multiple>
-          </div>
-          <div class="campo">
-            <label for="foto-depois">Depois</label>
+          </label>
+          <label class="upload">
+            <strong>Fotos de depois</strong>
+            <span id="txt-depois">Clique para escolher as fotos</span>
+            <small>JPG ou PNG, até 5 MB cada</small>
             <input type="file" id="foto-depois" accept="image/*" multiple>
-          </div>
+          </label>
         </div>
         <div class="campo__erro" id="erro-fotos" role="alert"></div>
         <div id="previa-fotos" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem"></div>

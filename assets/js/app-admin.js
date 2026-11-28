@@ -52,20 +52,31 @@
   function renderFunil() {
     var ev = G.eventos();
     var cliques = ev.filter(function (e) { return e.evento.indexOf("clique_") === 0; }).length;
-    var etapas = [
-      { rotulo: "Visitas ao site", evento: "page_view", total: contarEvento(ev, "page_view") },
-      { rotulo: "Cliques em chamadas para ação", evento: "clique_*", total: cliques },
-      { rotulo: "Leads captados", evento: "lead_criado", total: contarEvento(ev, "lead_criado") },
-      { rotulo: "Logins de teste", evento: "login", total: contarEvento(ev, "login") },
-      { rotulo: "Agendamentos iniciados", evento: "iniciar_agendamento", total: contarEvento(ev, "iniciar_agendamento") },
-      { rotulo: "Agendamentos pagos", evento: "agendamento_criado", total: contarEvento(ev, "agendamento_criado") },
-      { rotulo: "Serviços confirmados", evento: "servico_confirmado", total: contarEvento(ev, "servico_confirmado") }
+    var grupos = [
+      { titulo: "Aquisição", etapas: [
+        { rotulo: "Visitas ao site", evento: "page_view", total: contarEvento(ev, "page_view") },
+        { rotulo: "Cliques em chamadas para ação", evento: "clique_*", total: cliques },
+        { rotulo: "Leads captados", evento: "lead_criado", total: contarEvento(ev, "lead_criado") }
+      ]},
+      { titulo: "Ativação", etapas: [
+        { rotulo: "Logins de teste", evento: "login", total: contarEvento(ev, "login") },
+        { rotulo: "Agendamentos iniciados", evento: "iniciar_agendamento", total: contarEvento(ev, "iniciar_agendamento") }
+      ]},
+      { titulo: "Conversão", etapas: [
+        { rotulo: "Agendamentos pagos", evento: "agendamento_criado", total: contarEvento(ev, "agendamento_criado") },
+        { rotulo: "Serviços confirmados", evento: "servico_confirmado", total: contarEvento(ev, "servico_confirmado") }
+      ]}
     ];
-    G.$("#tabela-funil").innerHTML = etapas.map(function (e, i) {
-      var anterior = i === 0 ? null : etapas[i - 1].total;
-      var conv = (anterior === null) ? "—" : (anterior ? Math.round((e.total / anterior) * 100) + "%" : "—");
-      return '<tr><th scope="row">' + G.escapar(e.rotulo) + '</th><td><code>' + G.escapar(e.evento) + '</code></td><td>' + e.total + '</td><td>' + conv + '</td></tr>';
-    }).join("");
+    var linhas = "";
+    grupos.forEach(function (g) {
+      linhas += '<tr><th colspan="4" style="background:var(--gelo);color:var(--petroleo-escuro)">' + G.escapar(g.titulo) + '</th></tr>';
+      g.etapas.forEach(function (e, i) {
+        var anterior = i === 0 ? null : g.etapas[i - 1].total;
+        var conv = anterior === null ? "—" : (anterior ? Math.round((e.total / anterior) * 100) + "%" : "sem base");
+        linhas += '<tr><th scope="row">' + G.escapar(e.rotulo) + '</th><td><code>' + G.escapar(e.evento) + '</code></td><td>' + e.total + '</td><td>' + conv + '</td></tr>';
+      });
+    });
+    G.$("#tabela-funil").innerHTML = linhas;
 
     var leads = [];
     try { leads = JSON.parse(localStorage.getItem("gelai:leads") || "[]"); } catch (e) { leads = []; }
@@ -82,7 +93,7 @@
           var partes = k.split("||");
           return '<tr><th scope="row">' + G.escapar(partes[0]) + '</th><td>' + G.escapar(partes[1]) + '</td><td>' + grupos[k] + '</td></tr>';
         }).join("")
-      : '<tr><td colspan="3" class="muted">Nenhum lead ainda. Teste o formulário em marketing.html ou pela página de campanha com parâmetros UTM.</td></tr>';
+      : '<tr><td colspan="3" class="muted">Nenhum lead ainda. Teste o formulário em Sobre o trabalho (capítulo de marketing) ou pela página de campanha com parâmetros UTM.</td></tr>';
   }
 
   /* ---------- Técnicos ---------- */
