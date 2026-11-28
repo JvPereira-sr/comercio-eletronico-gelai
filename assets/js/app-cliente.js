@@ -17,7 +17,11 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
   function hojeISO() { return dataISO(new Date()); }
-  function amanhaISO() { var d = new Date(); d.setDate(d.getDate() + 1); return dataISO(d); }
+  function amanhaISO() {
+    var d = new Date();
+    do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0);
+    return dataISO(d);
+  }
   function servicoPorId(id) { return G.servicos.find(function (s) { return s.id === id; }); }
   function tecnicoPorId(id) { return G.tecnicosAtuais().find(function (t) { return t.id === id; }); }
   function statusHTML(st) {
