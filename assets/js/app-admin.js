@@ -72,7 +72,7 @@
       linhas += '<tr><th colspan="4" style="background:var(--gelo);color:var(--petroleo-escuro)">' + G.escapar(g.titulo) + '</th></tr>';
       g.etapas.forEach(function (e, i) {
         var anterior = i === 0 ? null : g.etapas[i - 1].total;
-        var conv = anterior === null ? "—" : (anterior ? Math.round((e.total / anterior) * 100) + "%" : "sem base");
+        var conv = anterior === null ? "—" : (anterior === 0 ? "sem base" : (e.total > anterior ? '<span title="A mesma pessoa pode repetir a ação; a taxa só vale dentro de uma etapa completa">Acima de 100%</span>' : Math.round((e.total / anterior) * 100) + "%"));
         linhas += '<tr><th scope="row">' + G.escapar(e.rotulo) + '</th><td><code>' + G.escapar(e.evento) + '</code></td><td>' + e.total + '</td><td>' + conv + '</td></tr>';
       });
     });
