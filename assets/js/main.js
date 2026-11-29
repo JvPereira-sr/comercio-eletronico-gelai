@@ -194,7 +194,6 @@
       alvos.forEach(function (el) { el.classList.add("is-visivel"); });
       return;
     }
-    document.documentElement.classList.add("anim");
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
         if (!e.isIntersecting) return;

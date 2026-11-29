@@ -2,7 +2,7 @@
 
 Trabalho final da disciplina **RAD2401 · Comércio Eletrônico** (FEARP/USP, 2026), Grupo 05.
 
-Site estático, sem build e sem backend. Cobre os tópicos da disciplina (e-commerce, modelos de negócio, plano de negócios, inbound marketing, ICP e personas, SEO, SEM, web analytics e tendências) em uma página dedicada, o **Sobre o trabalho**, e tem três áreas de teste.
+Site estático, sem build e sem backend. Cobre os tópicos da disciplina (e-commerce, modelos de negócio, plano de negócios, inbound marketing, ICP e personas, SEO, SEM, web analytics e tendências) por meio do protótipo funcional, com três áreas de teste. A pesquisa do trabalho é entregue separadamente.
 
 **Link público:** https://jvpereira-sr.github.io/comercio-eletronico-gelai/
 
@@ -31,15 +31,7 @@ O arquivo `.nojekyll` evita que o GitHub processe o site com Jekyll.
 
 ```
 index.html              Página inicial (jornada, serviços, para quem, confiança, FAQ)
-apresentacao.html       Apresentação do trabalho: 5W2H, personas, fases, modelo de negócio,
-                        conceitos da disciplina e declaração de uso de IA
 cadastro.html           Cadastro fictício de cliente ou técnico (técnico entra em análise)
-docs/*.pdf              Mapa mental da disciplina e fluxo do site por perfil
-sobre-o-trabalho.html   Conteúdo do trabalho em uma única página, com capítulos:
-                        01 modelo de negócio (canvas e calculadora de taxa),
-                        02 personas e ICP, 03 marketing digital (inbound, SEO,
-                        SEM e web analytics), 04 tendências, 05 cobertura,
-                        equipe e acesso de teste
 campanha.html           Página de destino de campanha (SEM), com noindex e leitura de UTM
 login.html              Acesso de teste com as três contas
 app/cliente.html        Área do cliente

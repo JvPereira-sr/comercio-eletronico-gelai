@@ -271,28 +271,18 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 760px) { .site-footer__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Animações de entrada (leves) ---------- */
-/* ---------- Movimento ----------
-   Elementos com .reveal só ficam ocultos quando o JS está ativo (classe .js no html).
-   O IntersectionObserver em main.js adiciona .is-visivel ao entrar na tela. */
-.anim .reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1);
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
-.anim .reveal.is-visivel { opacity: 1; transform: none; }
-.anim .reveal--lado { transform: translateX(-22px); }
-.anim .reveal--zoom { transform: scale(.97); }
+/* ---------- Movimento: entrada curta do hero e microinterações. O conteúdo nunca fica oculto. */
 
 /* Entrada do hero ao carregar */
 @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .hero h1, .hero .lead, .hero .hero__ctas, .hero .kicker, .hero__foto {
-  animation: entrar .7s cubic-bezier(.2,.7,.2,1) both;
+  animation: entrar .45s ease-out backwards;
 }
 .hero .kicker { animation-delay: 0ms; }
-.hero h1 { animation-delay: 60ms; }
-.hero .lead { animation-delay: 160ms; }
-.hero .hero__ctas { animation-delay: 260ms; }
-.hero__foto { animation-delay: 200ms; }
+.hero h1 { animation-delay: 40ms; }
+.hero .lead { animation-delay: 80ms; }
+.hero .hero__ctas { animation-delay: 120ms; }
+.hero__foto { animation-delay: 80ms; }
 .hero__foto img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
 .hero__foto:hover img { transform: scale(1.03); }
 .hero__foto { overflow: hidden; border-radius: var(--raio); }
@@ -330,8 +320,7 @@ tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .anim .reveal { opacity: 1; transform: none; }
-  .linha-tempo::after { height: calc(100% - .8rem); }
+    .linha-tempo::after { height: calc(100% - .8rem); }
   .progresso-leitura { display: none; }
 }
 
