@@ -93,7 +93,9 @@
   };
 
   G.login = function (email, senha) {
-    var conta = G.contas.find(function (c) {
+    var extras = [];
+    try { extras = JSON.parse(localStorage.getItem("gelai:contas-extras") || "[]"); } catch (e) { extras = []; }
+    var conta = G.contas.concat(extras).find(function (c) {
       return c.email === email.trim().toLowerCase() && c.senha === senha;
     });
     if (!conta) return null;
@@ -185,6 +187,48 @@
   };
 
   /* ---------- Menu mobile ---------- */
+  /* ---------- Movimento ---------- */
+  function iniciarReveal() {
+    var alvos = G.$$(".reveal, .linha-tempo, [data-contar]");
+    if (!("IntersectionObserver" in window)) {
+      alvos.forEach(function (el) { el.classList.add("is-visivel"); });
+      return;
+    }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-visivel");
+        if (e.target.hasAttribute("data-contar")) contar(e.target);
+        obs.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    alvos.forEach(function (el) { obs.observe(el); });
+  }
+  function contar(el) {
+    var fim = parseFloat(el.getAttribute("data-contar"));
+    var pre = el.getAttribute("data-prefixo") || "", suf = el.getAttribute("data-sufixo") || "";
+    var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduz) { el.textContent = pre + fim + suf; return; }
+    var t0 = null, dur = 900;
+    function passo(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(fim * e) + suf;
+      if (p < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+  function iniciarProgresso() {
+    var barra = G.$(".progresso-leitura");
+    if (!barra) return;
+    function atualizar() {
+      var h = document.documentElement.scrollHeight - innerHeight;
+      barra.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")";
+    }
+    addEventListener("scroll", atualizar, { passive: true });
+    atualizar();
+  }
+
   function iniciarMenu() {
     var botao = G.$(".nav__toggle");
     var nav = G.$(".nav");
@@ -251,6 +295,8 @@
     G.iniciarAnalytics();
     G.capturarUTM();
     iniciarMenu();
+    iniciarReveal();
+    iniciarProgresso();
     iniciarSubnav();
     iniciarModais();
     iniciarAno();

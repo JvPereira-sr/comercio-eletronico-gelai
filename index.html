@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script>document.documentElement.classList.add("js")</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gelaí | Limpeza de ar-condicionado com técnico verificado</title>
@@ -85,6 +86,7 @@
   </header>
 
   <main id="conteudo">
+    <div class="progresso-leitura" aria-hidden="true"></div>
     <!-- HERO -->
     <section class="hero" aria-labelledby="titulo-hero">
       <div class="container hero__grid">
@@ -92,8 +94,9 @@
           <h1 id="titulo-hero">Limpeza de ar-condicionado em Ribeirão Preto, com preço combinado antes do agendamento</h1>
           <p class="lead">Você escolhe o técnico, o dia e o horário pelo app e paga por Pix ou cartão. O valor só vai para o técnico depois que você confirma o serviço, com as fotos de antes e depois.</p>
           <div class="hero__ctas">
-            <a class="btn btn--primario" href="login.html" data-evento="clique_cta_cliente">Agendar uma limpeza</a>
+            <a class="btn btn--primario btn--seta" href="login.html" data-evento="clique_cta_cliente">Agendar uma limpeza</a>
             <a class="btn btn--contorno" href="#como-funciona">Como funciona</a>
+            <a class="btn btn--contorno" href="cadastro.html">Criar conta</a>
           </div>
         </div>
         <figure class="hero__foto">
@@ -105,27 +108,27 @@
     <section class="section" id="como-funciona" aria-labelledby="titulo-como">
       <div class="container texto-colunas">
         <div>
-          <h2 id="titulo-como">Como funciona no app</h2>
-          <p class="lead">O serviço continua presencial, na sua casa ou empresa. Cadastro, agenda e pagamento acontecem online, sem negociar por mensagem.</p>
-          <figure class="u-mt-l u-m0">
+          <h2 id="titulo-como" class="reveal">Como funciona no app</h2>
+          <p class="lead reveal">O serviço continua presencial, na sua casa ou empresa. Cadastro, agenda e pagamento acontecem online, sem negociar por mensagem.</p>
+          <figure class="u-mt-l u-m0 reveal reveal--zoom">
             <img src="https://images.unsplash.com/photo-1737012197886-7d5a52ded45b?auto=format&fit=crop&w=1100&q=80" alt="Técnico trabalhando em um aparelho de ar-condicionado de teto" width="1100" height="825" loading="lazy" class="img-cheia">
           </figure>
         </div>
         <ol class="passos">
-          <li><strong>Cadastre seus aparelhos</strong><span>Modelo, capacidade em BTU e cômodo. O histórico de cada aparelho fica salvo.</span></li>
-          <li><strong>Compare técnicos da região</strong><span>Nota, número de avaliações, fotos e se os documentos foram conferidos pela equipe.</span></li>
-          <li><strong>Escolha dia e horário</strong><span>Os horários livres aparecem na hora. Dá para filtrar quem atende cedo ou aos sábados.</span></li>
-          <li><strong>Pague por Pix ou cartão</strong><span>O valor fica retido na plataforma até o serviço terminar.</span></li>
-          <li><strong>Confirme e avalie</strong><span>O técnico envia fotos de antes e depois. Depois da sua confirmação, o repasse acontece em até 24 horas.</span></li>
+          <li class="reveal d1"><strong>Cadastre seus aparelhos</strong><span>Modelo, capacidade em BTU e cômodo. O histórico de cada aparelho fica salvo.</span></li>
+          <li class="reveal d2"><strong>Compare técnicos da região</strong><span>Nota, número de avaliações, fotos e se os documentos foram conferidos pela equipe.</span></li>
+          <li class="reveal d3"><strong>Escolha dia e horário</strong><span>Os horários livres aparecem na hora. Dá para filtrar quem atende cedo ou aos sábados.</span></li>
+          <li class="reveal d1"><strong>Pague por Pix ou cartão</strong><span>O valor fica retido na plataforma até o serviço terminar.</span></li>
+          <li class="reveal d2"><strong>Confirme e avalie</strong><span>O técnico envia fotos de antes e depois. Depois da sua confirmação, o repasse acontece em até 24 horas.</span></li>
         </ol>
       </div>
     </section>
 
     <section class="section section--gelo" aria-labelledby="titulo-servicos">
       <div class="container">
-        <h2 id="titulo-servicos">Hoje: limpeza e higienização</h2>
-        <p class="lead">Instalação e conserto entram na fase 2, depois do piloto em Ribeirão Preto.</p>
-        <div class="tabela-wrap u-mt-m">
+        <h2 id="titulo-servicos" class="reveal">Hoje: limpeza e higienização</h2>
+        <p class="lead reveal">Instalação e conserto entram na fase 2, depois do piloto em Ribeirão Preto.</p>
+        <div class="tabela-wrap u-mt-m reveal reveal--zoom">
           <table>
             <caption class="sr-only">Serviços oferecidos pelo Gelaí e situação de cada um</caption>
             <thead>
@@ -144,10 +147,10 @@
 
     <section class="section" aria-labelledby="titulo-para-quem">
       <div class="container">
-        <h2 id="titulo-para-quem">Quem contrata e quem presta o serviço</h2>
-        <p class="lead">Cada lado usa o app de um jeito diferente. O capítulo de personas no Sobre o trabalho traz os detalhes.</p>
+        <h2 id="titulo-para-quem" class="reveal">Quem contrata e quem presta o serviço</h2>
+        <p class="lead reveal">Cada lado usa o app de um jeito diferente. O capítulo de personas no Sobre o trabalho traz os detalhes.</p>
         <div class="duas-colunas u-mt-l">
-          <article class="lado">
+          <article class="lado reveal">
             <h3>Famílias, condomínios e clínicas</h3>
             <p class="muted">Quem tem crianças, idosos ou alergias quer saber que o aparelho está limpo. Clínicas e lojas precisam de agenda fora do horário comercial e de histórico por aparelho.</p>
             <ul class="check">
@@ -157,7 +160,7 @@
             </ul>
             <a class="btn btn--contorno u-mt-m" href="sobre-o-trabalho.html#cap-personas">Ver as personas</a>
           </article>
-          <article class="lado">
+          <article class="lado reveal">
             <h3>Técnicos e pequenas empresas</h3>
             <p class="muted">Técnicos autônomos e pequenas equipes captam clientes sem depender só de indicação e recebem o valor pela plataforma.</p>
             <ul class="check">
@@ -165,7 +168,7 @@
               <li>Valor retido até a conclusão do serviço</li>
               <li>Avaliações e fotos reais no perfil</li>
             </ul>
-            <a class="btn btn--contorno u-mt-m" href="login.html" data-evento="clique_cta_tecnico">Área do técnico (teste)</a>
+            <a class="btn btn--contorno u-mt-m" href="cadastro.html?perfil=tecnico" data-evento="clique_cta_tecnico">Quero atender pelo Gelaí</a>
           </article>
         </div>
       </div>
@@ -173,21 +176,21 @@
 
     <section class="section section--gelo" aria-labelledby="titulo-confianca">
       <div class="container">
-        <h2 id="titulo-confianca">O que protege cada lado</h2>
+        <h2 id="titulo-confianca" class="reveal">O que protege cada lado</h2>
         <div class="itens-topo u-mt-l">
-          <div>
+          <div class="reveal d1">
             <h3>Documentos conferidos</h3>
             <p class="muted">A equipe confere os documentos antes de liberar o perfil do técnico na busca.</p>
           </div>
-          <div>
+          <div class="reveal d2">
             <h3>Pagamento retido</h3>
             <p class="muted">O valor fica na plataforma até o serviço ser concluído e confirmado pelo cliente.</p>
           </div>
-          <div>
+          <div class="reveal d3">
             <h3>Fotos de antes e depois</h3>
             <p class="muted">O serviço só é validado com fotos dos dois momentos, enviadas pelo técnico.</p>
           </div>
-          <div>
+          <div class="reveal d1">
             <h3>Avaliação pública</h3>
             <p class="muted">A nota e o comentário do cliente ficam visíveis para quem for contratar depois.</p>
           </div>
@@ -197,21 +200,21 @@
 
     <section class="section" aria-labelledby="titulo-faq">
       <div class="container">
-        <h2 id="titulo-faq">Perguntas comuns</h2>
+        <h2 id="titulo-faq" class="reveal">Perguntas comuns</h2>
         <div class="faq u-mt-l">
-          <details>
+          <details class="reveal">
             <summary>Quanto custa para o cliente?</summary>
             <p>O cadastro é gratuito. O cliente paga o valor do serviço, e a plataforma desconta a taxa de intermediação do repasse ao técnico.</p>
           </details>
-          <details>
+          <details class="reveal">
             <summary>Quando o técnico recebe?</summary>
             <p>O repasse acontece em até 24 horas após a conclusão e a validação do serviço, com a taxa de 25% já descontada.</p>
           </details>
-          <details>
+          <details class="reveal">
             <summary>E se o técnico não aparecer?</summary>
             <p>O pagamento continua retido até a conclusão. Se o serviço não acontecer, o cliente abre uma solicitação de reembolso pelo app.</p>
           </details>
-          <details>
+          <details class="reveal">
             <summary>Vocês emitem nota fiscal para empresas?</summary>
             <p>Esse ponto ainda não está definido e fica fora do escopo desta fase.</p>
           </details>
@@ -222,7 +225,7 @@
     <section class="section section--gelo">
       <div class="container centro">
         <h2>Testar o protótipo</h2>
-        <p class="lead">Use uma das contas de teste na tela de login para ver a visão do cliente, do técnico ou do administrador.</p>
+        <p class="lead reveal">Use uma das contas de teste na tela de login para ver a visão do cliente, do técnico ou do administrador.</p>
         <div class="hero__ctas">
           <a class="btn btn--primario" href="login.html" data-evento="clique_cta_final">Abrir a tela de login</a>
         </div>
