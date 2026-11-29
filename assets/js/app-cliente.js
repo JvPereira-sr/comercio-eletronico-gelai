@@ -151,7 +151,7 @@
         '<div class="tecnico-card__topo"><span class="avatar" aria-hidden="true">' + G.escapar(t.iniciais) + '</span>' +
         '<div><h3 style="font-size:1.1rem;margin:0">' + G.escapar(t.nome) + '</h3>' +
         '<span class="muted" style="font-size:.92rem">' + G.escapar(t.bairro) + ' · ' + t.anosExperiencia + ' anos</span></div></div>' +
-        '<div><span class="nota" aria-label="Nota ' + t.nota + ' de 5">★ ' + t.nota.toFixed(1).replace(".", ",") + '</span> <span class="muted">(' + t.avaliacoes + ' avaliações)</span></div>' +
+        '<div>' + (t.avaliacoes ? '<span class="nota" aria-label="Nota ' + t.nota + ' de 5">★ ' + t.nota.toFixed(1).replace(".", ",") + '</span> <span class="muted">(' + t.avaliacoes + ' avaliações)</span>' : '<span class="muted">Novo na plataforma</span>') + </div>' +
         '<div style="display:flex;gap:.4rem;flex-wrap:wrap">' + selo + (t.cedo ? '<span class="selo">Cedo</span>' : '') + (t.sabado ? '<span class="selo">Sábado</span>' : '') + '</div>' +
         '<p class="muted" style="font-size:.95rem;margin:0">' + G.escapar(t.biografia) + '</p>' +
         '<button class="btn btn--primario btn--pequeno" type="button" data-agendar-com="' + G.escapar(t.id) + '">Agendar com ' + G.escapar(t.nome.split(" ")[0]) + '</button>' +
@@ -186,7 +186,7 @@
     var selTec = G.$("#ag-tecnico");
     var tecnicos = G.tecnicosAtuais().filter(function (t) { return t.verificado && t.servicos.indexOf(selServ.value) !== -1; });
     selTec.innerHTML = tecnicos.map(function (t) {
-      return '<option value="' + G.escapar(t.id) + '">' + G.escapar(t.nome) + ' · ★ ' + t.nota.toFixed(1).replace(".", ",") + '</option>';
+      return '<option value="' + G.escapar(t.id) + '">' + G.escapar(t.nome) + ' · ' + (t.avaliacoes ? '★ ' + t.nota.toFixed(1).replace(".", ",") : 'novo') + '</option>';
     }).join("");
     if (preset && preset.tecnicoId) selTec.value = preset.tecnicoId;
 

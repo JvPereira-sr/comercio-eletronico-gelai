@@ -106,7 +106,7 @@
       var acao = t.verificado
         ? '<button class="btn btn--contorno btn--pequeno" type="button" data-alternar="' + G.escapar(t.id) + '">Revogar</button>'
         : '<button class="btn btn--primario btn--pequeno" type="button" data-alternar="' + G.escapar(t.id) + '">Aprovar documentos</button>';
-      return '<tr><th scope="row">' + G.escapar(t.nome) + '</th><td>' + G.escapar(t.bairro) + '</td><td>' + G.escapar(t.tipo) + '</td><td class="nota">★ ' + t.nota.toFixed(1).replace(".", ",") + '</td><td>' + docs + '</td><td>' + acao + '</td></tr>';
+      return '<tr><th scope="row">' + G.escapar(t.nome) + '</th><td>' + G.escapar(t.bairro) + '</td><td>' + G.escapar(t.tipo) + '</td><td class="nota">' + (t.avaliacoes ? '★ ' + t.nota.toFixed(1).replace(".", ",") : 'Novo') + '</td><td>' + docs + '</td><td>' + acao + '</td></tr>';
     }).join("");
   }
 

@@ -43,7 +43,7 @@
 
     G.$("#kpi-agenda").textContent = ativas.length;
     G.$("#kpi-receber").textContent = G.brl(aReceber);
-    G.$("#kpi-nota").textContent = t.nota.toFixed(1).replace(".", ",");
+    G.$("#kpi-nota").textContent = t.avaliacoes ? t.nota.toFixed(1).replace(".", ",") : "Sem notas";
 
     var proximo = ativas[0];
     G.$("#proximo-tec").innerHTML = proximo
