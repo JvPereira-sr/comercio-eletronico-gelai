@@ -31,6 +31,10 @@ O arquivo `.nojekyll` evita que o GitHub processe o site com Jekyll.
 
 ```
 index.html              Página inicial (jornada, serviços, para quem, confiança, FAQ)
+apresentacao.html       Apresentação do trabalho: 5W2H, personas, fases, modelo de negócio,
+                        conceitos da disciplina e declaração de uso de IA
+cadastro.html           Cadastro fictício de cliente ou técnico (técnico entra em análise)
+docs/*.pdf              Mapa mental da disciplina e fluxo do site por perfil
 sobre-o-trabalho.html   Conteúdo do trabalho em uma única página, com capítulos:
                         01 modelo de negócio (canvas e calculadora de taxa),
                         02 personas e ICP, 03 marketing digital (inbound, SEO,
@@ -61,6 +65,10 @@ robots.txt, sitemap.xml SEO técnico
 ## Analytics
 
 O ID do Google Analytics (GA4) está como placeholder em `assets/js/main.js` (`G-XXXXXXXXXX`). Para ativar, substitua pelo *Measurement ID*. Enquanto isso, nada é enviado ao Google, e os eventos ficam guardados no navegador para o painel administrativo.
+
+## Uso de inteligência artificial
+
+A ideia, o plano de negócio, as personas e a organização do conteúdo são do Grupo 05. O código do protótipo, a diagramação dos PDFs e a revisão de texto tiveram apoio do Claude (Anthropic), com revisão do grupo.
 
 ## Fotos e créditos
 
