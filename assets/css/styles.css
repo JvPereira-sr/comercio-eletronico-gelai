@@ -395,7 +395,7 @@ tr:last-child td { border-bottom: 0; }
   background: var(--petroleo); color: #e8f3f5; padding: clamp(2.2rem, 5vw, 3.2rem) 0 clamp(1.8rem, 4vw, 2.6rem);
 }
 .capitulo__topo .container { display: grid; gap: .5rem; }
-.capitulo__numero { font-family: var(--fonte-titulo); font-weight: 700; color: #f5c27e; letter-spacing: .08em; font-size: .9rem; }
+.capitulo__numero { font-family: var(--fonte-texto); font-weight: 600; color: #f5c27e; font-size: .95rem; }
 .capitulo__topo h2 { color: #fff; font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin: 0; }
 .capitulo__topo p { color: #cfe3e8; max-width: 66ch; margin: 0; font-size: 1.08rem; }
 .capitulo + .capitulo { border-top: 0; }
