@@ -82,7 +82,7 @@
         id: id, nome: nome, iniciais: nome.split(/\s+/).map(function (n) { return n[0]; }).slice(0, 2).join("").toUpperCase(),
         bairro: bairro, anosExperiencia: parseInt(G.$("#cad-anos").value, 10) || 0, tipo: G.$("#cad-tipo").value,
         nota: 0, avaliacoes: 0, verificado: false, cedo: false, sabado: false,
-        servicos: servicos.length ? servicos : ["limpeza"], biografia: "Novo técnico, aguardando conferência de documentos."
+        servicos: servicos.length ? servicos : ["limpeza"], biografia: "Técnico recém-cadastrado na plataforma."
       });
       G.salvarTecnicos(lista);
     }
