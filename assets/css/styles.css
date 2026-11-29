@@ -115,7 +115,7 @@ p { margin: 0 0 1em; }
 .btn--ambar:hover { background: #d47f1f; color: var(--tinta); }
 .btn--contorno { background: transparent; border-color: var(--petroleo); color: var(--petroleo); }
 .btn--contorno:hover { background: var(--petroleo); color: var(--branco); }
-.btn--pequeno { min-height: 38px; padding: .45rem 1rem; font-size: .92rem; }
+.btn--pequeno { min-height: 44px; padding: .45rem 1rem; font-size: .92rem; }
 .btn--perigo { background: var(--alerta); color: var(--branco); }
 .btn--perigo:hover { background: #8e1e18; color: var(--branco); }
 .btn--bloco { width: 100%; }
@@ -182,10 +182,10 @@ p { margin: 0 0 1em; }
 
 /* ---------- Hero ---------- */
 .hero {
-  padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem);
   border-bottom: 1px solid var(--gelo-medio);
 }
-.hero__grid { display: grid; gap: 3rem; align-items: center; grid-template-columns: 1.05fr .95fr; }
+.hero__grid { display: grid; gap: 3rem; align-items: start; grid-template-columns: 1.05fr .95fr; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 1.5rem; }
 .hero__foto { margin: 0; }
 .hero__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--raio); }
